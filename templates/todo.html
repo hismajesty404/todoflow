@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block title %}My Todos - TodoFlow{% endblock %}
+
+{% block content %}
+<div class="cards-grid">
+
+  <!-- Card 1: Add Task -->
+  <div class="todo-card">
+    <h2>➕ Add Task</h2>
+    <form method="POST" action="{{ url_for('todo') }}" class="todo-form">
+      <input type="text" name="task" placeholder="What needs to be done?" required>
+      <button type="submit" class="btn">Add</button>
+    </form>
+  </div>
+
+  <!-- Card 2: Pending Tasks -->
+  <div class="todo-card">
+    <h2>⏳ Pending Tasks</h2>
+    {% if pending %}
+      <ul class="todo-list">
+        {% for task in pending %}
+          <li class="todo-item">
+            <span>{{ task['task'] }}</span>
+            <div class="todo-actions">
+              <a href="{{ url_for('complete', id=task['id']) }}" class="btn-ghost small">✔</a>
+              <a href="{{ url_for('delete', id=task['id']) }}" class="btn-ghost small danger">🗑</a>
+            </div>
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p class="muted">No pending tasks 🎉</p>
+    {% endif %}
+  </div>
+
+  <!-- Card 3: Completed Tasks -->
+  <div class="todo-card">
+    <h2>✅ Completed Tasks</h2>
+    {% if completed %}
+      <ul class="todo-list">
+        {% for task in completed %}
+          <li class="todo-item">
+            <span class="done">{{ task['task'] }}</span>
+            <div class="todo-actions">
+              <a href="{{ url_for('delete', id=task['id']) }}" class="btn-ghost small danger">🗑</a>
+            </div>
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p class="muted">No completed tasks yet.</p>
+    {% endif %}
+  </div>
+
+</div>
+{% endblock %}

@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title %}Register - TodoFlow{% endblock %}
+
+{% block content %}
+<div class="auth-card">
+  <h2>Create an Account ✨</h2>
+  <p class="muted">Join TodoFlow and start organizing your tasks.</p>
+
+  <form method="POST" action="{{ url_for('register') }}">
+    <div class="form-group">
+      <label for="username">Username</label>
+      <input type="text" name="username" id="username" required>
+    </div>
+
+    <div class="form-group">
+      <label for="password">Password</label>
+      <input type="password" name="password" id="password" required>
+    </div>
+
+    <button type="submit" class="btn full">Register</button>
+  </form>
+
+  <p class="small-text">
+    Already have an account? <a href="{{ url_for('login') }}">Login here</a>
+  </p>
+</div>
+{% endblock %}

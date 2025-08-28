@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title %}Login - TodoFlow{% endblock %}
+
+{% block content %}
+<div class="auth-card">
+  <h2>Welcome Back 👋</h2>
+  <p class="muted">Log in to manage your todos.</p>
+
+  <form method="POST" action="{{ url_for('login') }}">
+    <div class="form-group">
+      <label for="username">Username</label>
+      <input type="text" name="username" id="username" required>
+    </div>
+
+    <div class="form-group">
+      <label for="password">Password</label>
+      <input type="password" name="password" id="password" required>
+    </div>
+
+    <button type="submit" class="btn full">Login</button>
+  </form>
+
+  <p class="small-text">
+    Don’t have an account? <a href="{{ url_for('register') }}">Register here</a>
+  </p>
+</div>
+{% endblock %}
